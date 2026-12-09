@@ -5,8 +5,8 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 MARK = '''<svg class="mk" viewBox="0 0 151 150" aria-hidden="true"><mask id="{id}"><rect width="151" height="150" fill="#fff"/><rect x="37" y="72" width="44" height="42" fill="#000"/></mask><g mask="url(#{id})"><rect x="37" y="0" width="114" height="114" fill="#1a92c1"/><rect x="0" y="36" width="114" height="114" fill="#0c52ac"/><rect x="37" y="36" width="77" height="78" fill="#0e6cb6"/></g></svg><span class="word"><b>Emprise</b><small>PARTNERS</small></span>'''
 
-NAV = [('about.html', 'About'), ('services.html', 'Services'), ('commercial.html', 'Commercial'), ('past-performance.html', 'Experience'),
-       ('partners.html', 'Partnerships'), ('contact.html#faq', 'FAQ'), ('contact.html', 'Contact')]
+NAV = [('services.html', 'Services'), ('commercial.html', 'Commercial'), ('past-performance.html', 'Experience'),
+       ('about.html', 'About'), ('partners.html', 'Partnerships'), ('contact.html', 'Contact')]
 
 UEI, CAGE, NAICS = 'VA4LAHDJT2R3', '9V3J1', '561210'
 
@@ -354,6 +354,7 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
     <div><span>Email</span><b><a href="mailto:info@emprise-partners.com">info@emprise-partners.com</a></b></div>
     <div><span>Office</span><b>555 Winderley Place, Suite 300<br>Maitland, FL 32751</b></div>
     <div id="capability"><span>Capability statement</span><b><a href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Download PDF</a></b></div>
+    <div><span>Common questions</span><b><a href="#faq">Read our FAQ</a></b></div>
    </div>
   </div>
   <form data-form="inquiry" novalidate style="margin-top:0">
