@@ -18,13 +18,21 @@
  addEventListener('scroll', onScroll, { passive: true }); onScroll();
  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sel = 'main section:not(.hero):not(.phero) :is(h2, .lede, .tile, .proj, .svc, .facts > div, .cols > div, .trades > div, .steps li, .checks li, .codes, details, .info > div, .agencies, .aboutimg)';
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' });
+  // Reveal with a one-time animation, then remove the reveal classes so hover effects work normally.
+  const show = el => {
+   el.classList.add('in');
+   const done = e => { if (e.target !== el) return; el.removeEventListener('animationend', done); el.classList.remove('rv', 'in'); el.style.animationDelay = ''; };
+   el.addEventListener('animationend', done);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
   const seen = new Map();
   for (const el of document.querySelectorAll(sel)) {
    if (el.closest('form') || el.parentElement.closest('.rv')) continue;
    const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
-   el.style.transitionDelay = Math.min(n, 5) * 160 + 'ms';
-   el.classList.add('rv'); io.observe(el);
+   el.style.animationDelay = Math.min(n, 5) * 150 + 'ms';
+   el.classList.add('rv');
+   // Anything already on screen when the page opens shows right away, so no gaps appear.
+   if (el.getBoundingClientRect().top < innerHeight) show(el); else io.observe(el);
   }
  }
  // Hero photo follows the visitor's local time: day 6am-6pm, night otherwise.

@@ -269,24 +269,25 @@ label .opt{font-weight:400;color:var(--mute)}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
 header{view-transition-name:site-header;transition:box-shadow .3s}
+.hw{view-transition-name:help-widget}
 header.scrolled{box-shadow:0 6px 24px #0b162914}
 .hero,.phero{isolation:isolate;overflow:hidden}
 .hero::before,.phero::before{z-index:-1}
-.hero::after,.phero::after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;transform-origin:60% 50%;animation:drift 30s ease-in-out infinite alternate}
+.hero::after,.phero::after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;transform-origin:60% 50%;will-change:transform;backface-visibility:hidden;animation:drift 30s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.14)}}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .hero h1,.hero p,.hero .ctas,.phero h1,.phero p{animation:rise 1.8s cubic-bezier(.33,0,.2,1) both}
 .wait :is(.hero,.phero) :is(h1,p,.ctas){animation-play-state:paused}
 .hero p,.phero p{animation-delay:.5s}.hero .ctas{animation-delay:1s}
-.rv{opacity:0;transform:translateY(32px);transition:opacity 1.6s cubic-bezier(.33,0,.2,1),transform 1.6s cubic-bezier(.33,0,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rv{opacity:0}
+.rv.in{animation:rise 1.4s cubic-bezier(.33,0,.2,1) both}
 .proj{position:relative;transition:transform .25s,box-shadow .25s}
 .proj:hover{transform:translateY(-3px);box-shadow:0 12px 32px #0b16291f;z-index:1}
 .btn::after{transition:transform .2s}.btn:hover::after{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){
  @view-transition{navigation:none}
  *,*::before,*::after{animation:none!important}
- .rv{opacity:1;transform:none}
+ .rv{opacity:1}
 }
 
 /* help widget */
