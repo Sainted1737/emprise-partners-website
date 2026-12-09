@@ -35,11 +35,12 @@
  for (const f of document.querySelectorAll('form[data-form]')) {
   f.addEventListener('submit', async e => {
    e.preventDefault();
+   const thanks = f.dataset.form === 'inquiry' ? 'Thank you. Emprise Partners will respond within one business day.' : 'Thank you. Emprise Partners will be in touch soon.';
    const ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
    if (!f.checkValidity()) { f.reportValidity(); return; }
    // Spam trap: bots fill the hidden "website" field or submit instantly; pretend success and drop it.
    if ((f.querySelector('[name=website]')?.value || '') !== '' || Date.now() - loadedAt < 3000) {
-    ok.textContent = 'Thank you. Emprise Partners will be in touch soon.'; ok.classList.add('show'); f.reset(); return;
+    ok.textContent = thanks; ok.classList.add('show'); f.reset(); return;
    }
    const fd = new FormData(f);
    const data = Object.fromEntries(fd);
@@ -63,7 +64,7 @@
      if (r.status === 400 && j && j.error) { show(j.error); return; }
      throw new Error(r.status);
     }
-    show('Thank you. Emprise Partners will be in touch soon.');
+    show(thanks);
     f.reset();
    } catch (err) {
     show('Something went wrong. Please call 800.254.0658 or email info@emprise-partners.com.');

@@ -146,7 +146,7 @@ home = f'''<section class="hero" aria-label="Introduction">
   <h2>One partner. Multiple services. Consistent accountability.</h2>
   <div class="facts">
    <div class="wide"><b>Nationwide</b><span>Federal, state, local and commercial work across the United States</span></div>
-   <div class="wide"><b>Multi-service</b><span>Integrated facility support, tailored to each contract</span></div>
+   <div class="wide"><b>Multi-service</b><span>From janitorial and grounds to HVAC and life safety</span></div>
    <div class="wide"><b>Project-managed</b><span>Every contract, from award to closeout</span></div>
   </div>
  </div>
@@ -288,7 +288,7 @@ partners = phero('infrastructure', 'Become a trade partner', 'We partner with li
    </ul>
    <ol class="steps" style="margin-top:32px">
     <li><div><h3>Submit your interest</h3><p>Tell us your trade, service area and contact details.</p></div></li>
-    <li><div><h3>Share your documents</h3><p>We collect your W-9, insurance certificate, licenses and references so you're ready when a contract is awarded.</p></div></li>
+    <li><div><h3>Share your documents</h3><p>We collect your W-9, insurance certificate, licenses and references so we can verify your qualifications.</p></div></li>
     <li><div><h3>Get matched to scopes</h3><p>We bring you projects that fit your trade and location.</p></div></li>
    </ol>
   </div>
@@ -311,7 +311,7 @@ partners = phero('infrastructure', 'Become a trade partner', 'We partner with li
 
 <section class="band alt">
  <div class="wrap">
-  <h2>Trades we're recruiting</h2>
+  <h2>Trades we work with</h2>
   <p class="lede">Nationwide, for federal, state, local and commercial work across the United States.</p>
   <div class="trades">{trades}</div>
  </div>
