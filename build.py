@@ -32,7 +32,7 @@ SERVICES = [
 ]
 
 PROJECTS = [
-    ('National Park Service', 'Federal', '', 'HVAC Replacement at Administrative and Archive Buildings', 'Building Systems & Trades',
+    ('National Park Service', 'Federal', 'Colorado', 'HVAC Replacement at Administrative and Archive Buildings', 'Building Systems & Trades',
      'Managed removal of aging HVAC systems, installation of new high-efficiency units, and performance testing at two park buildings.'),
     ('USDA Forest Service', 'Federal', 'Idaho, Colorado & Montana', 'Portable Toilets and Hand Wash Stations Rental', 'Waste & Sanitation',
      'Managed season-long delivery and weekly servicing of portable toilets and handwashing stations for fire crews across three states.'),
