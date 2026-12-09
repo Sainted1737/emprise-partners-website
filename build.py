@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MARK = '''<svg class="mk" viewBox="0 0 151 150" aria-hidden="true"><mask id="{id}"><rect width="151" height="150" fill="#fff"/><rect x="37" y="72" width="44" height="42" fill="#000"/></mask><g mask="url(#{id})"><rect x="37" y="0" width="114" height="114" fill="#1a92c1"/><rect x="0" y="36" width="114" height="114" fill="#0c52ac"/><rect x="37" y="36" width="77" height="78" fill="#0e6cb6"/></g></svg><span class="word"><b>Emprise</b><small>PARTNERS</small></span>'''
 
 NAV = [('about.html', 'About'), ('services.html', 'Services'), ('past-performance.html', 'Past performance'),
-       ('partners.html', 'Partners'), ('contact.html', 'Contact')]
+       ('partners.html', 'Partners'), ('contact.html#faq', 'FAQ'), ('contact.html', 'Contact')]
 
 UEI, CAGE, NAICS = 'VA4LAHDJT2R3', '9V3J1', '561210'
 
@@ -349,12 +349,13 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
  <div class="wrap two">
   <div><h2>Frequently asked questions</h2></div>
   <div class="faq">
-   <details><summary>What does Emprise Partners do?</summary><p>Emprise Partners is a facility support and site services company. We hold the contract and project manage every job, supported by a vetted network of trade partners.</p></details>
    <details><summary>How is your model different from hiring individual vendors?</summary><p>Instead of managing multiple contracts, invoices and relationships, you work with one accountable prime contractor. Emprise Partners handles contract management, compliance, communication, quality assurance and performance management.</p></details>
    <details><summary>Who do you work with?</summary><p>Federal, state and local government agencies, along with commercial clients such as property management companies and multi-location operators.</p></details>
    <details><summary>Where are you located and what areas do you serve?</summary><p>We're headquartered in Maitland, Florida, and serve federal, state, local and commercial clients across the United States.</p></details>
    <details><summary>How do you ensure quality and compliance?</summary><p>Emprise Partners sets the standards, supervises the work and inspects the results. Every trade partner is vetted for qualifications, licensing and insurance, and we maintain the documentation so you have one point of oversight.</p></details>
-   <details><summary>How do I request a proposal?</summary><p>Use the form on this page, email info@emprise-partners.com, or call 800.254.0658. We'll review your needs and follow up to scope the right service program.</p></details>
+   <details><summary>Who manages my contract?</summary><p>Emprise Partners does. We project manage every contract from award to closeout, including scheduling, quality, reporting and communication.</p></details>
+   <details><summary>How do I request a quote or proposal?</summary><p>Email your scope, location and due date to info@emprise-partners.com, or use the form on this page. We respond within one business day.</p></details>
+   <details><summary>Can you provide insurance, a W-9 and references?</summary><p>Yes. Contact us and we'll send what your solicitation requires.</p></details>
   </div>
  </div>
 </section>
