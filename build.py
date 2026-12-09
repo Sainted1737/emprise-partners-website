@@ -169,6 +169,7 @@ def page(fn, cur, title, desc, body):
 tiles = ''.join(f'<article class="tile"><img src="photo-{img}.jpg" alt="" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div><a href="services.html#{sid}" aria-label="{t}"></a></article>'
                 for sid, t, img, d, _ in SERVICES)
 home = f'''<section class="hero" aria-label="Introduction">
+<script>{{const h=new Date().getHours();if(h<6||h>=18)document.currentScript.parentElement.classList.add('night')}}</script>
  <div class="wrap">
   <h1>Facility support and site services for public and commercial clients.</h1>
   <p>Emprise Partners leads federal, state, local and commercial contracts nationwide, with project management on every contract from award to closeout.</p>
