@@ -96,4 +96,23 @@
    } finally { btn.disabled = false; }
   });
  }
+
+ // Help widget: three paths that point visitors to the right page.
+ const hw = document.getElementById('hw');
+ if (hw) {
+  const panel = document.getElementById('hw-panel'), launch = document.getElementById('hw-launch'), label = launch.querySelector('span');
+  const show = name => { for (const el of panel.querySelectorAll('[data-hw-screen]')) el.hidden = el.dataset.hwScreen !== name; };
+  const setOpen = o => {
+   panel.hidden = !o; launch.setAttribute('aria-expanded', o); label.textContent = o ? 'Close' : 'How can we help?';
+   if (o) { show('home'); panel.querySelector('.hw-path').focus(); }
+  };
+  launch.addEventListener('click', () => setOpen(panel.hidden));
+  panel.querySelector('[data-hw-close]').addEventListener('click', () => { setOpen(false); launch.focus(); });
+  panel.addEventListener('click', e => {
+   const b = e.target.closest('[data-hw-go]'); if (!b) return;
+   show(b.dataset.hwGo); const s = panel.querySelector(`[data-hw-screen="${b.dataset.hwGo}"]`); (s.querySelector('.hw-path, .hw-back') || s).focus();
+  });
+  panel.addEventListener('click', e => { if (e.target.closest('a[href*="#"]')) setOpen(false); });
+  hw.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); launch.focus(); } });
+ }
 }

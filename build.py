@@ -90,6 +90,44 @@ FOOTER = f'''</main>
   <div class="legal"><span>© 2026 Emprise Partners LLC. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></span></div>
  </div>
 </footer>
+<div class="hw" id="hw">
+ <section class="hw-panel" id="hw-panel" aria-label="How can we help?" hidden>
+  <div class="hw-top"><div><p class="hw-title">How can we help?</p><p class="hw-sub">We respond within one business day.</p></div><button class="hw-x" type="button" data-hw-close aria-label="Close help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hw-body">
+   <div data-hw-screen="home">
+    <p class="hw-intro">Tell us who you are and we'll point you to the right place.</p>
+    <button class="hw-path" type="button" data-hw-go="vendor"><span><b>I'm a trade or vendor partner</b><small>Join our partner network</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="hw-path" type="button" data-hw-go="agency"><span><b>I'm with a government agency</b><small>Capability statement and contracting info</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="hw-path" type="button" data-hw-go="quote"><span><b>I need a quote</b><small>Commercial and private facilities</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+   </div>
+   <div data-hw-screen="vendor" hidden>
+    <button class="hw-back" type="button" data-hw-go="home">← Back</button>
+    <p class="hw-h">Partner with Emprise Partners</p>
+    <p class="hw-intro">We work with licensed, insured trade professionals nationwide. Here's how it works:</p>
+    <ol class="hw-steps"><li>Submit your interest</li><li>Share your documents</li><li>Get matched to projects</li></ol>
+    <a class="hw-btn" href="partners.html#form">Submit partner interest →</a>
+    <a class="hw-link" href="partners.html#faq">Read the vendor FAQ</a>
+   </div>
+   <div data-hw-screen="agency" hidden>
+    <button class="hw-back" type="button" data-hw-go="home">← Back</button>
+    <p class="hw-h">For contracting officers</p>
+    <p class="hw-intro">Federal, state, local and commercial work across the United States, project managed from award to closeout.</p>
+    <dl class="hw-codes"><dt>UEI</dt><dd>{UEI}</dd><dt>CAGE</dt><dd>{CAGE}</dd><dt>NAICS</dt><dd>{NAICS} (primary)</dd></dl>
+    <a class="hw-btn" href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Download capability statement →</a>
+    <a class="hw-btn line" href="contact.html#inquiry">Send an inquiry</a>
+   </div>
+   <div data-hw-screen="quote" hidden>
+    <button class="hw-back" type="button" data-hw-go="home">← Back</button>
+    <p class="hw-h">Request a quote</p>
+    <p class="hw-intro">Send your scope, location and due date. One accountable contractor manages every service, invoice and report for you.</p>
+    <p class="hw-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>After-hours service available</p>
+    <a class="hw-btn" href="contact.html#inquiry">Request a quote →</a>
+   </div>
+  </div>
+  <div class="hw-foot">Prefer to talk? <a href="tel:+18002540658">800.254.0658</a></div>
+ </section>
+ <button class="hw-launch" id="hw-launch" type="button" aria-expanded="false" aria-controls="hw-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>How can we help?</span></button>
+</div>
 <script src="site.js"></script>
 </body>
 </html>
@@ -317,7 +355,7 @@ partners = phero('grounds', 'Partner with us', 'We partner with licensed, insure
    </ol>
   </div>
   <div>
-   <h2>Partner interest form</h2>
+   <h2 id="form">Partner interest form</h2>
    <form data-form="vendor" novalidate>
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="row"><label>Company name<input name="company" required autocomplete="organization"></label><label>Contact name<input name="name" required autocomplete="name"></label></div>
@@ -340,6 +378,22 @@ partners = phero('grounds', 'Partner with us', 'We partner with licensed, insure
   <div class="trades">{trades}</div>
  </div>
 </section>
+
+<section class="band" id="faq">
+ <div class="wrap two">
+  <div><h2>Vendor and trade partner FAQ</h2><p class="lede">Answers to the questions trade professionals ask us most. Don't see yours? Call 800.254.0658 or submit your interest and we'll follow up.</p></div>
+  <div class="faq">
+   <details><summary>What trades do you work with?</summary><p>Janitorial and custodial, landscaping and grounds, building systems and trades (HVAC, plumbing, painting), life safety and pest control, waste and sanitation, and security and specialty services. If your trade isn't listed, submit your interest anyway.</p></details>
+   <details><summary>What areas do you cover?</summary><p>Emprise Partners delivers federal, state, local and commercial work across the United States. Tell us your service area and we'll match you to projects near you.</p></details>
+   <details><summary>What do I need to become a partner?</summary><p>A W-9, a current certificate of insurance, any licenses your trade requires, and references from recent work. When an agency sets added requirements for a project, we share them with the scope.</p></details>
+   <details><summary>Is there a cost to join?</summary><p>No. There is no fee to join the Emprise Partners partner network or to receive project opportunities.</p></details>
+   <details><summary>How will I hear about projects?</summary><p>When a scope fits your trade and location, our partnerships team reaches out with the scope of work, schedule and site details, and asks for your pricing.</p></details>
+   <details><summary>Who manages the work once a project is awarded?</summary><p>Emprise Partners project manages every contract from award to closeout. You have one point of contact for scheduling, site access, quality checks and closeout.</p></details>
+   <details><summary>How and when do partners get paid?</summary><p>Payment terms are written into each subcontract agreement, typically net 30. Where an agency sets its own terms, we tell you before you commit to the work.</p></details>
+   <details><summary>What happens after I submit my interest?</summary><p>We review your information and follow up within one business day with next steps and a request for your documents.</p></details>
+  </div>
+ </div>
+</section>
 '''
 page('partners.html', 'partners.html', 'Partnerships | Emprise Partners', 'Partner with Emprise Partners as a trade or teaming partner.', partners)
 
@@ -357,7 +411,7 @@ contact = phero('commercial', 'Contact Emprise Partners', 'Contracting officers,
     <div><span>Common questions</span><b><a href="#faq">Read our FAQ</a></b></div>
    </div>
   </div>
-  <form data-form="inquiry" novalidate style="margin-top:0">
+  <form data-form="inquiry" id="inquiry" novalidate style="margin-top:0">
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
    <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Organization<input name="org" required autocomplete="organization"></label></div>
    <div class="row"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>I'm with<select name="type" required><option value="">Choose one</option><option>Government agency</option><option>Commercial / private</option><option>Prime contractor (teaming)</option><option>Other</option></select></label></div>
