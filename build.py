@@ -118,7 +118,7 @@ def proj_cards(items):
 
 CTA = '''<section class="band ctaband">
  <div class="wrap">
-  <h2>Have a requirement or a solicitation coming up?</h2>
+  <h2>Have a property, project or solicitation coming up?</h2>
   <div class="ctas"><a class="btn pri" href="contact.html">Contact Emprise Partners</a><a class="btn line" href="partners.html">Become a trade partner</a></div>
  </div>
 </section>
@@ -156,6 +156,7 @@ home = f'''<section class="hero" aria-label="Introduction">
  <div class="wrap">
   <div class="head"><div><h2>Services</h2><p class="lede">Integrated facility and site services, managed under one contract, for single properties and multi-location portfolios.</p></div><a class="more" href="services.html">All services</a></div>
   <div class="tiles">{tiles}</div>
+  <p class="lede" style="margin-top:32px">Managing commercial property? <a href="services.html#commercial">See how we help</a>.</p>
  </div>
 </section>
 
@@ -240,12 +241,14 @@ services = phero('facility', 'Services', 'Integrated facility and site services,
 <section class="band comm" id="commercial">
  <div class="wrap">
   <h2>Commercial facility services</h2>
-  <p class="lede">The same model for property managers, office operators and private facility owners who want one accountable partner across their portfolio.</p>
+  <p class="lede">Fewer vendors to manage. One team, one invoice, every property.</p>
+  <p>For property managers, office operators and private facility owners who want one accountable partner across their portfolio.</p>
   <div class="cols">
    <div><h3>Office and workspace</h3><p>Janitorial, repairs and recurring maintenance for multi-site operators.</p></div>
    <div><h3>Property portfolios</h3><p>Grounds, pressure washing and exterior care, scheduled and reported across locations.</p></div>
    <div><h3>Projects and turnovers</h3><p>Moves, cleanouts and debris removal coordinated on your timeline.</p></div>
   </div>
+  <p style="margin-top:32px"><a class="btn pri" href="contact.html">Request a walkthrough</a></p>
  </div>
 </section>
 ''' + CTA
@@ -337,7 +340,7 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
    <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Organization<input name="org" required autocomplete="organization"></label></div>
    <div class="row"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>I'm with<select name="type" required><option value="">Choose one</option><option>Government agency</option><option>Commercial / private</option><option>Prime contractor (teaming)</option><option>Other</option></select></label></div>
    <label>Service of interest<select name="service"><option value="">Choose one</option>{''.join(f"<option>{t}</option>" for _, t, _, _, _ in SERVICES)}<option>Multiple services</option><option>Other</option></select></label>
-   <label>How can we help?<textarea name="message" required placeholder="Solicitation number, scope, location or timeline"></textarea></label>
+   <label>How can we help?<textarea name="message" required placeholder="Property or solicitation, scope, location and timeline"></textarea></label>
    <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Emprise Partners may contact me about this inquiry. See our <a href="privacy.html">Privacy Policy</a>.</span></label>
    <button class="btn pri" type="submit">Send inquiry</button>
    <div class="ok" role="status"></div>
@@ -355,7 +358,7 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
    <details><summary>How do you ensure quality and compliance?</summary><p>Emprise Partners sets the standards, supervises the work and inspects the results. Every trade partner is vetted for qualifications, licensing and insurance, and we maintain the documentation so you have one point of oversight.</p></details>
    <details><summary>Who manages my contract?</summary><p>Emprise Partners does. We project manage every contract from award to closeout, including scheduling, quality, reporting and communication.</p></details>
    <details><summary>How do I request a quote or proposal?</summary><p>Email your scope, location and due date to info@emprise-partners.com, or use the form on this page. We respond within one business day.</p></details>
-   <details><summary>Can you provide insurance, a W-9 and references?</summary><p>Yes. Contact us and we'll send what your solicitation requires.</p></details>
+   <details><summary>Can you provide insurance, a W-9 and references?</summary><p>Yes. Contact us and we'll send what you need.</p></details>
   </div>
  </div>
 </section>
