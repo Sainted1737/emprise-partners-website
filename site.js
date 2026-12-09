@@ -18,7 +18,7 @@
  addEventListener('scroll', onScroll, { passive: true }); onScroll();
  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sel = 'main section:not(.hero):not(.phero) :is(h2, .lede, .tile, .proj, .svc, .facts > div, .cols > div, .trades > div, .steps li, .checks li, .codes, details, .info > div, .agencies, .aboutimg)';
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -20% 0px' });
   const seen = new Map();
   for (const el of document.querySelectorAll(sel)) {
    if (el.closest('form') || el.parentElement.closest('.rv')) continue;
@@ -30,6 +30,15 @@
  // Hero photo follows the visitor's local time: day 6am-6pm, night otherwise.
  const hero = document.querySelector('.hero');
  if (hero) { const h = new Date().getHours(); if (h < 6 || h >= 18) hero.classList.add('night'); }
+ // Motion: hold the opening animation until the banner photo has loaded, so visitors see it play.
+ const banner = document.querySelector('.hero, .phero');
+ if (banner) {
+  document.documentElement.classList.add('wait');
+  const go = () => document.documentElement.classList.remove('wait');
+  const url = (getComputedStyle(banner).backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1];
+  if (url) { const im = new Image(); im.onload = im.onerror = () => requestAnimationFrame(go); im.src = url; } else go();
+  setTimeout(go, 2500);
+ }
 
  // Mobile menu
  const menu = document.getElementById('menu'), links = document.getElementById('links');
