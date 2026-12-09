@@ -11,6 +11,22 @@
  // Optional: extra headers your app requires (for example an API key or anon key).
  const FORM_HEADERS = {};
 
+
+ // Motion: header shadow on scroll, and sections fade up as they come into view.
+ const head = document.querySelector('header');
+ const onScroll = () => head && head.classList.toggle('scrolled', scrollY > 8);
+ addEventListener('scroll', onScroll, { passive: true }); onScroll();
+ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sel = 'main section:not(.hero):not(.phero) :is(h2, .lede, .tile, .proj, .svc, .facts > div, .cols > div, .trades > div, .steps li, .checks li, .codes, details, .info > div, .agencies, .aboutimg)';
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const seen = new Map();
+  for (const el of document.querySelectorAll(sel)) {
+   if (el.closest('form') || el.parentElement.closest('.rv')) continue;
+   const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
+   el.style.transitionDelay = Math.min(n, 5) * 90 + 'ms';
+   el.classList.add('rv'); io.observe(el);
+  }
+ }
  // Hero photo follows the visitor's local time: day 6am-6pm, night otherwise.
  const hero = document.querySelector('.hero');
  if (hero) { const h = new Date().getHours(); if (h < 6 || h >= 18) hero.classList.add('night'); }
