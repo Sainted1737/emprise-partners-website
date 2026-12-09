@@ -261,3 +261,5 @@ label .opt{font-weight:400;color:var(--mute)}
  .hero p,.phero p{font-weight:400;color:#fff}
  .hero h1,.hero p,.phero h1,.phero p{text-shadow:0 1px 12px #000a}
 }
+
+.codes .full{grid-column:1/-1}

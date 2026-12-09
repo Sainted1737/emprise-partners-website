@@ -32,16 +32,18 @@ SERVICES = [
 ]
 
 PROJECTS = [
+    ('National Park Service', 'Federal', '', 'HVAC Replacement at Administrative and Archive Buildings', 'Building Systems & Trades',
+     'Managed removal of aging HVAC systems, installation of new high-efficiency units, and performance testing at two park buildings.'),
     ('USDA Forest Service', 'Federal', 'Idaho, Colorado & Montana', 'Portable Toilets and Hand Wash Stations Rental', 'Waste & Sanitation',
-     'Season-long rental and weekly servicing of portable toilets and handwashing stations supporting fire-season crews across multiple National Forests in Idaho, Colorado and Montana.'),
+     'Managed season-long delivery and weekly servicing of portable toilets and handwashing stations for fire crews across three states.'),
     ('City of Fort Pierce', 'Municipal', 'Fort Pierce, FL', 'Recreation Center Interior Painting', 'Building Systems & Trades',
-     'Interior painting at a City recreation center.'),
+     'Managed interior painting at a City recreation center from award through closeout.'),
     ('City of Plant City', 'Municipal', 'Plant City, FL', 'Traffic Compound Fence Replacement', 'Building Systems & Trades',
-     'Removal and replacement of fencing at the City traffic compound.'),
+     'Managed removal and replacement of fencing at the City traffic compound.'),
     ('City of Orlando', 'Municipal', 'Orlando, FL', 'Tree Removal Services', 'Landscaping & Grounds',
-     'Tree removal services for the City of Orlando.'),
+     'Managed tree removal services for the City from award through closeout.'),
     ('U.S. Department of Agriculture', 'Federal', '', 'Vehicle Services Building Exterior Painting', 'Building Systems & Trades',
-     'Exterior painting of a USDA vehicle services building.'),
+     'Managed exterior painting of a USDA vehicle services building from award through closeout.'),
 ]
 
 def head(title, desc):
@@ -103,8 +105,9 @@ def codes(cls=''):
     return f'''<div class="codes {cls}" aria-label="Contracting information">
    <div><span>UEI</span><b>{UEI}</b></div>
    <div><span>CAGE code</span><b>{CAGE}</b></div>
-   <div><span>Primary NAICS</span><b>{NAICS}</b></div>
+   <div><span>Business type</span><b>Small business</b></div>
    <div><span>Headquarters</span><b>Maitland, Florida</b></div>
+   <div class="full"><span>NAICS codes</span><b>{NAICS} (primary), 561720, 561730, 238220</b></div>
   </div>'''
 
 def proj_cards(items):
@@ -130,10 +133,10 @@ tiles = ''.join(f'<article class="tile"><img src="photo-{img}.jpg" alt="" loadin
 home = f'''<section class="hero" aria-label="Introduction">
  <div class="wrap">
   <h1>Facility support and site services for public and commercial clients.</h1>
-  <p>Emprise Partners primes federal, state, local and commercial contracts, delivered by a vetted network of trade partners in the field.</p>
+  <p>Emprise Partners leads federal, state, local and commercial contracts nationwide, with project management on every contract from award to closeout.</p>
   <div class="ctas">
    <a class="btn pri" href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Capability statement</a>
-   <a class="btn line" href="partners.html">Become a trade partner</a>
+   <a class="btn line" href="contact.html">Contact us</a>
   </div>
  </div>
 </section>
@@ -144,7 +147,7 @@ home = f'''<section class="hero" aria-label="Introduction">
   <div class="facts">
    <div class="wide"><b>Nationwide</b><span>Federal, state, local and commercial work across the United States</span></div>
    <div><b>6</b><span>Core service lines</span></div>
-   <div><b>1</b><span>Point of contact per contract</span></div>
+   <div><b>100%</b><span>Of contracts project managed by Emprise Partners</span></div>
   </div>
  </div>
 </section>
