@@ -2,7 +2,7 @@
 /* VOICE: institutional, restrained, serious — a prime contractor, in the manner of a defense prime's site.
    IDEA: field photography carries the page; type stays light and large; nothing drawn or decorative.
    PICTURE: full-bleed photo hero of crews on site at dusk; tall photo tiles for each service line.
-   COLOUR and TYPE: white and cool grey grounds, brand blue #0c52ac for actions, deep slate footer; Barlow light headlines + Inter body.
+   COLOUR and TYPE: white and cool grey grounds, brand blue #0c52ac for actions, deep slate footer; Barlow headlines + Inter body.
    LAYOUT: white header, cinematic hero, statement band, photo tiles, photo bands with overlays, plain tables and forms. */
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0b0f16);--ink:light-dark(#111827,#e8ecf2);--mute:light-dark(#555f6d,#9aa4b2);
@@ -15,8 +15,8 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:Barlow,Inter,sans-serif;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,5.6vw,72px);font-weight:300;line-height:1.04;letter-spacing:-.01em}
-h2{font-size:clamp(32px,3.6vw,48px);font-weight:300;line-height:1.08}
+h1{font-size:clamp(40px,5.6vw,72px);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+h2{font-size:clamp(32px,3.6vw,48px);font-weight:400;line-height:1.08}
 h3{font-size:22px;font-weight:500;line-height:1.2}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:50;background:light-dark(#fff,#0b0f16);bord
 .logo .mk{width:38px;height:38px;flex:none}
 .word{display:grid;line-height:1}.word b{font:700 25px Inter,sans-serif;letter-spacing:-.04em}.word small{justify-self:end;font:700 8.4px Inter,sans-serif;letter-spacing:.3em;margin:2px -.3em 0 0}
 .links{display:flex;align-items:center;gap:28px;margin-left:auto;font-size:15px;font-weight:500;height:100%}
-.links a{white-space:nowrap;text-decoration:none;display:flex;align-items:center;height:100%;box-shadow:inset 0 -2px 0 transparent}.links a:hover{box-shadow:inset 0 -2px 0 var(--blue)}
+.links a{white-space:nowrap;text-decoration:none;display:flex;align-items:center;height:100%;box-shadow:inset 0 -2px 0 transparent}.links a:hover{box-shadow:inset 0 -2px 0 var(--teal)}
 .nav .btn{min-height:44px;padding:0 20px;flex:none}
 .menu{display:none;margin-left:auto;background:none;border:0;color:var(--ink);width:46px;height:46px;cursor:pointer}
 @media(max-width:1200px){.links{display:none}.nav .btn{display:none}.menu{display:block}
@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:50;background:light-dark(#fff,#0b0f16);bord
 .hero{padding:0 max(5vw,16px) clamp(56px,9vh,110px)}
 .hero .wrap{position:relative;width:100%}
 .hero h1{max-width:15ch}
-.hero p{font-size:clamp(18px,1.6vw,21px);font-weight:300;font-family:Barlow,Inter,sans-serif;color:#e3e8ef;max-width:46ch;margin-top:22px}
+.hero p{font-size:clamp(18px,1.6vw,21px);font-weight:400;font-family:Inter,sans-serif;color:#e3e8ef;max-width:46ch;margin-top:22px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .credit{position:absolute;right:16px;bottom:10px;font-size:11px;color:#ffffff80}
 
@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:50;background:light-dark(#fff,#0b0f16);bord
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .facts div{padding:22px 0;border-bottom:1px solid var(--line)}
 .facts div:nth-child(odd){padding-right:20px}
-.facts b{display:block;font:300 44px/1 Barlow,sans-serif;color:light-dark(var(--blue),#8fb9f0)}
+.facts b{display:block;font:400 44px/1 Barlow,sans-serif;color:light-dark(var(--blue),#8fb9f0)}
 .facts span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
 @media(max-width:860px){.statement .wrap{grid-template-columns:minmax(0,1fr)}}
 
@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:50;background:light-dark(#fff,#0b0f16);bord
 /* about */
 .about .two{align-items:stretch}
 .story p{font-size:18px;color:var(--mute);margin-top:18px;max-width:62ch}
-.story p:first-of-type{font:300 clamp(22px,2vw,26px)/1.4 Barlow,sans-serif;color:var(--ink)}
+.story p:first-of-type{font:400 clamp(20px,1.8vw,23px)/1.5 Inter,sans-serif;color:var(--ink)}
 .lead{border-top:1px solid var(--ink)}
 .lead h3{font:600 13px Inter,sans-serif;color:var(--mute);padding:14px 0 4px}
 .person{padding:20px 0;border-bottom:1px solid var(--line)}
@@ -107,7 +107,7 @@ header{position:sticky;top:0;z-index:50;background:light-dark(#fff,#0b0f16);bord
 .steps p{color:var(--mute);margin-top:8px}
 
 /* agencies photo band */
-.photoband{position:relative;color:#fff;background:#1a2230 url(photo-government.jpg) center/cover no-repeat}
+.photoband{position:relative;color:#fff;background:#1a2230 url(photo-about.jpg) center/cover no-repeat}
 .photoband::before{content:"";position:absolute;inset:0;background:#070d18d0}
 .photoband .wrap{position:relative}
 .photoband .lede{color:#c9d2de}
@@ -187,12 +187,12 @@ footer .logo{color:#fff}
 @media(max-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:last-child{grid-column:1/-1}}
 
 /* multi-page additions */
-.links a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--blue)}
+.links a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--teal)}
 .phero{position:relative;color:#fff;background:#1a2230 center/cover no-repeat;padding:clamp(96px,14vh,160px) max(5vw,16px) clamp(48px,7vh,80px)}
 .phero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060b14e6 0%,#060b14a6 55%,#060b1440 100%)}
 .phero .wrap{position:relative}
 .phero h1{font-size:clamp(40px,5vw,64px);max-width:18ch}
-.phero p{font:300 clamp(18px,1.6vw,21px)/1.5 Barlow,Inter,sans-serif;color:#dfe5ee;max-width:56ch;margin-top:18px}
+.phero p{font:400 clamp(18px,1.6vw,21px)/1.5 Inter,sans-serif;color:#dfe5ee;max-width:56ch;margin-top:18px}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
 .proj{background:var(--bg);padding:30px 28px;display:flex;flex-direction:column;gap:6px}
 .proj .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px}

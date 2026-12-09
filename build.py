@@ -301,7 +301,7 @@ page('past-performance.html', 'past-performance.html', 'Past Performance | Empri
 
 # ---------- PARTNERS ----------
 trades = ''.join(f'<div><h3>{t}</h3><p>{items[0]}, {items[1][0].lower()+items[1][1:]}, {items[2][0].lower()+items[2][1:]}</p></div>' for _, t, _, _, items in SERVICES)
-partners = phero('infrastructure', 'Partner with us', 'We partner with licensed, insured trade professionals and teaming partners who meet our quality, safety and compliance standards.') + f'''
+partners = phero('grounds', 'Partner with us', 'We partner with licensed, insured trade professionals and teaming partners who meet our quality, safety and compliance standards.') + f'''
 <section class="band">
  <div class="wrap two">
   <div>
@@ -344,7 +344,7 @@ partners = phero('infrastructure', 'Partner with us', 'We partner with licensed,
 page('partners.html', 'partners.html', 'Partnerships | Emprise Partners', 'Partner with Emprise Partners as a trade or teaming partner.', partners)
 
 # ---------- CONTACT ----------
-contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, procurement teams and commercial clients: tell us what you need and we will respond within one business day.') + f'''
+contact = phero('commercial', 'Contact Emprise Partners', 'Contracting officers, procurement teams and commercial clients: tell us what you need and we will respond within one business day.') + f'''
 <section class="band">
  <div class="wrap two">
   <div>
@@ -388,7 +388,7 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
 page('contact.html', 'contact.html', 'Contact | Emprise Partners', 'Contact Emprise Partners: 800.254.0658, info@emprise-partners.com, Maitland, Florida.', contact)
 
 # ---------- PRIVACY / TERMS ----------
-PRIVACY = phero('government', 'Privacy Policy', 'How Emprise Partners collects, uses and protects information.') + '''
+PRIVACY = phero('hero-day', 'Privacy Policy', 'How Emprise Partners collects, uses and protects information.') + '''
 <section class="band"><div class="wrap prose">
 <p><b>Effective date:</b> November 2026</p>
 <p>Emprise Partners LLC ("Emprise Partners," "we," "us") respects your privacy. This policy explains how we collect, use and protect information when you visit our website or contact us.</p>
@@ -412,7 +412,7 @@ PRIVACY = phero('government', 'Privacy Policy', 'How Emprise Partners collects, 
 '''
 page('privacy.html', '', 'Privacy Policy | Emprise Partners', 'Emprise Partners privacy policy.', PRIVACY)
 
-TERMS = phero('government', 'Terms of Use', 'The terms that apply when you use the Emprise Partners website.') + '''
+TERMS = phero('hero-day', 'Terms of Use', 'The terms that apply when you use the Emprise Partners website.') + '''
 <section class="band"><div class="wrap prose">
 <p><b>Effective date:</b> November 2026</p>
 <p>By using emprise-partners.com (the "website"), you agree to these Terms of Use. If you do not agree, please do not use the website.</p>
