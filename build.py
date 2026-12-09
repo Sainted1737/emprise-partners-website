@@ -5,8 +5,8 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 MARK = '''<svg class="mk" viewBox="0 0 151 150" aria-hidden="true"><mask id="{id}"><rect width="151" height="150" fill="#fff"/><rect x="37" y="72" width="44" height="42" fill="#000"/></mask><g mask="url(#{id})"><rect x="37" y="0" width="114" height="114" fill="#1a92c1"/><rect x="0" y="36" width="114" height="114" fill="#0c52ac"/><rect x="37" y="36" width="77" height="78" fill="#0e6cb6"/></g></svg><span class="word"><b>Emprise</b><small>PARTNERS</small></span>'''
 
-NAV = [('about.html', 'About'), ('services.html', 'Services'), ('past-performance.html', 'Past performance'),
-       ('partners.html', 'Partners'), ('contact.html#faq', 'FAQ'), ('contact.html', 'Contact')]
+NAV = [('about.html', 'About'), ('services.html', 'Services'), ('commercial.html', 'Commercial'), ('past-performance.html', 'Experience'),
+       ('partners.html', 'Partnerships'), ('contact.html#faq', 'FAQ'), ('contact.html', 'Contact')]
 
 UEI, CAGE, NAICS = 'VA4LAHDJT2R3', '9V3J1', '561210'
 
@@ -83,8 +83,8 @@ FOOTER = f'''</main>
 <footer>
  <div class="wrap">
   <div class="foot">
-   <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="past-performance.html">Past performance</a></li></ul></div>
-   <div><h4>Work with us</h4><ul><li><a href="partners.html">Trade partners</a></li><li><a href="services.html#commercial">Commercial</a></li><li><a href="contact.html#faq">FAQ</a></li><li><a href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Capability statement</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="past-performance.html">Experience</a></li></ul></div>
+   <div><h4>Work with us</h4><ul><li><a href="partners.html">Partnerships</a></li><li><a href="commercial.html">Commercial</a></li><li><a href="contact.html#faq">FAQ</a></li><li><a href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Capability statement</a></li></ul></div>
    <div><h4>Contact</h4><ul><li>800.254.0658 (toll-free)</li><li>321.414.8926 (local)</li><li>info@emprise-partners.com</li><li>555 Winderley Place, Suite 300<br>Maitland, FL 32751</li></ul></div>
   </div>
   <div class="legal"><span>© 2026 Emprise Partners LLC. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></span></div>
@@ -119,7 +119,7 @@ def proj_cards(items):
 CTA = '''<section class="band ctaband">
  <div class="wrap">
   <h2>Have a property, project or solicitation coming up?</h2>
-  <div class="ctas"><a class="btn pri" href="contact.html">Contact Emprise Partners</a><a class="btn line" href="partners.html">Become a trade partner</a></div>
+  <div class="ctas"><a class="btn pri" href="contact.html">Contact Emprise Partners</a><a class="btn line" href="partners.html">Partner with us</a></div>
  </div>
 </section>
 '''
@@ -156,7 +156,7 @@ home = f'''<section class="hero" aria-label="Introduction">
  <div class="wrap">
   <div class="head"><div><h2>Services</h2><p class="lede">Integrated facility and site services, managed under one contract, for single properties and multi-location portfolios.</p></div><a class="more" href="services.html">All services</a></div>
   <div class="tiles">{tiles}</div>
-  <p class="lede" style="margin-top:32px">Managing commercial property? <a href="services.html#commercial">See how we help</a>.</p>
+  <p class="lede" style="margin-top:32px">Managing commercial property? <a href="commercial.html">See how we help</a>.</p>
  </div>
 </section>
 
@@ -234,15 +234,36 @@ services = phero('facility', 'Services', 'Integrated facility and site services,
 <section class="band">
  <div class="wrap">
   {svc_rows}
-  <p class="lede">Don't see your requirement? <a href="contact.html">Ask us</a>.</p>
+  <p class="lede">Don't see your requirement? <a href="contact.html">Ask us</a>. Managing commercial property? See our <a href="commercial.html">commercial services</a>.</p>
+ </div>
+</section>
+
+''' + CTA
+page('services.html', 'services.html', 'Services | Emprise Partners', 'Janitorial, grounds, building trades, life safety, waste and specialty services from Emprise Partners.', services)
+
+# ---------- COMMERCIAL ----------
+commercial = phero('janitorial', 'Commercial facility services', 'Fewer vendors to manage. One team, one invoice, every property.') + '''
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>One partner for your properties</h2>
+   <p class="lede">For property managers, office operators and private facility owners who want one accountable partner across their portfolio.</p>
+  </div>
+  <div>
+   <ul class="checks">
+    <li><b>One point of contact</b> and one invoice for every service.</li>
+    <li><b>After-hours service</b> when an issue can't wait until morning.</li>
+    <li><b>Verified trade partners,</b> licensed and insured before they set foot on your property.</li>
+    <li><b>Project management</b> on every account, from first visit to ongoing service.</li>
+   </ul>
+  </div>
  </div>
 </section>
 
 <section class="band comm" id="commercial">
  <div class="wrap">
-  <h2>Commercial facility services</h2>
-  <p class="lede">Fewer vendors to manage. One team, one invoice, every property.</p>
-  <p>For property managers, office operators and private facility owners who want one accountable partner across their portfolio.</p>
+  <h2>What we handle</h2>
+  <p class="lede">From daily upkeep to one-time projects, across one property or many.</p>
   <div class="cols">
    <div><h3>Office and workspace</h3><p>Janitorial, repairs and recurring maintenance for multi-site operators.</p></div>
    <div><h3>Property portfolios</h3><p>Grounds, pressure washing and exterior care, scheduled and reported across locations.</p></div>
@@ -252,7 +273,7 @@ services = phero('facility', 'Services', 'Integrated facility and site services,
  </div>
 </section>
 ''' + CTA
-page('services.html', 'services.html', 'Services | Emprise Partners', 'Janitorial, grounds, building trades, life safety, waste and specialty services from Emprise Partners.', services)
+page('commercial.html', 'commercial.html', 'Commercial Facility Services | Emprise Partners', 'Janitorial, grounds, maintenance and after-hours facility services for property managers and commercial owners.', commercial)
 
 # ---------- PAST PERFORMANCE ----------
 pp = phero('government', 'Past performance', 'Completed work for public-sector clients, delivered as the accountable prime contractor.') + f'''
@@ -280,7 +301,7 @@ page('past-performance.html', 'past-performance.html', 'Past Performance | Empri
 
 # ---------- PARTNERS ----------
 trades = ''.join(f'<div><h3>{t}</h3><p>{items[0]}, {items[1][0].lower()+items[1][1:]}, {items[2][0].lower()+items[2][1:]}</p></div>' for _, t, _, _, items in SERVICES)
-partners = phero('infrastructure', 'Become a trade partner', 'We partner with licensed, insured trade professionals who meet our quality, safety and compliance standards.') + f'''
+partners = phero('infrastructure', 'Partner with us', 'We partner with licensed, insured trade professionals and teaming partners who meet our quality, safety and compliance standards.') + f'''
 <section class="band">
  <div class="wrap two">
   <div>
@@ -320,7 +341,7 @@ partners = phero('infrastructure', 'Become a trade partner', 'We partner with li
  </div>
 </section>
 '''
-page('partners.html', 'partners.html', 'Become a Trade Partner | Emprise Partners', 'Join the Emprise Partners trade partner network.', partners)
+page('partners.html', 'partners.html', 'Partnerships | Emprise Partners', 'Partner with Emprise Partners as a trade or teaming partner.', partners)
 
 # ---------- CONTACT ----------
 contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, procurement teams and commercial clients: tell us what you need and we will respond within one business day.') + f'''
