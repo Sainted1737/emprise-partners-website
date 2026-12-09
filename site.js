@@ -23,7 +23,7 @@
   for (const el of document.querySelectorAll(sel)) {
    if (el.closest('form') || el.parentElement.closest('.rv')) continue;
    const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
-   el.style.transitionDelay = Math.min(n, 5) * 90 + 'ms';
+   el.style.transitionDelay = Math.min(n, 5) * 160 + 'ms';
    el.classList.add('rv'); io.observe(el);
   }
  }
