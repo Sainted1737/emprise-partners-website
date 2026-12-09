@@ -263,3 +263,4 @@ label .opt{font-weight:400;color:var(--mute)}
 }
 
 .codes .full{grid-column:1/-1}
+.codes .full a{color:inherit;text-decoration:underline}

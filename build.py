@@ -28,12 +28,12 @@ SERVICES = [
      ['Trash and recycling collection', 'Roll-off and dumpster service', 'Debris removal and haul-away', 'Portable toilets', 'Septic and grease trap service']),
     ('specialty', 'Security & Specialty', 'security',
      'Security and site support, moving and relocation, courier and other specialty services.',
-     ['Unarmed security and site support', 'Moving and relocation', 'Courier services', 'Pool cleaning', 'Event support']),
+     ['Security services and site support', 'Moving and relocation', 'Courier services', 'Pool cleaning', 'Event support']),
 ]
 
 PROJECTS = [
     ('National Park Service', 'Federal', 'Colorado', 'HVAC Replacement at Administrative and Archive Buildings', 'Building Systems & Trades',
-     'Managed removal of aging HVAC systems, installation of new high-efficiency units, and performance testing at two park buildings.'),
+     'Managed removal of aging HVAC systems, installation of new high-efficiency units, and performance testing at park buildings.'),
     ('USDA Forest Service', 'Federal', 'Idaho, Colorado & Montana', 'Portable Toilets and Hand Wash Stations Rental', 'Waste & Sanitation',
      'Managed season-long delivery and weekly servicing of portable toilets and handwashing stations for fire crews across three states.'),
     ('City of Fort Pierce', 'Municipal', 'Fort Pierce, FL', 'Recreation Center Interior Painting', 'Building Systems & Trades',
@@ -107,7 +107,7 @@ def codes(cls=''):
    <div><span>CAGE code</span><b>{CAGE}</b></div>
    <div><span>Business type</span><b>Small business</b></div>
    <div><span>Headquarters</span><b>Maitland, Florida</b></div>
-   <div class="full"><span>NAICS codes</span><b>{NAICS} (primary), 561720, 561730, 238220</b></div>
+   <div class="full"><span>NAICS</span><b>{NAICS} (primary). Additional codes in our <a href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">capability statement</a>.</b></div>
   </div>'''
 
 def proj_cards(items):
@@ -146,22 +146,22 @@ home = f'''<section class="hero" aria-label="Introduction">
   <h2>One partner. Multiple services. Consistent accountability.</h2>
   <div class="facts">
    <div class="wide"><b>Nationwide</b><span>Federal, state, local and commercial work across the United States</span></div>
-   <div><b>6</b><span>Core service lines</span></div>
-   <div><b>100%</b><span>Of contracts project managed by Emprise Partners</span></div>
+   <div class="wide"><b>Multi-service</b><span>Integrated facility support, tailored to each contract</span></div>
+   <div class="wide"><b>Project-managed</b><span>Every contract, from award to closeout</span></div>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <div class="head"><div><h2>Services</h2><p class="lede">Six core service lines, all managed through one point of contact, for single properties and multi-location portfolios.</p></div><a class="more" href="services.html">All services</a></div>
+  <div class="head"><div><h2>Services</h2><p class="lede">Integrated facility and site services, managed under one contract, for single properties and multi-location portfolios.</p></div><a class="more" href="services.html">All services</a></div>
   <div class="tiles">{tiles}</div>
  </div>
 </section>
 
 <section class="band alt">
  <div class="wrap">
-  <div class="head"><div><h2>Our most recent completed projects</h2><p class="lede">Recent work for federal and municipal clients.</p></div><a class="more" href="past-performance.html">View more past performance</a></div>
+  <div class="head"><div><h2>Our most recent completed projects</h2><p class="lede">Recent work for public-sector clients.</p></div><a class="more" href="past-performance.html">View more past performance</a></div>
   {proj_cards(PROJECTS[:4])}
  </div>
 </section>
@@ -229,10 +229,11 @@ svc_rows = ''.join(f'''<div class="svc" id="{sid}">
    <div><h2>{t}</h2><p>{d}</p><ul>{''.join(f"<li>{x}</li>" for x in items)}</ul></div>
   </div>
   ''' for sid, t, img, d, items in SERVICES)
-services = phero('facility', 'Services', 'Six core service lines, all managed through one point of contact, for single properties and multi-location portfolios.') + f'''
+services = phero('facility', 'Services', 'Integrated facility and site services, managed under one contract, for single properties and multi-location portfolios.') + f'''
 <section class="band">
  <div class="wrap">
   {svc_rows}
+  <p class="lede">Don't see your requirement? <a href="contact.html">Ask us</a>.</p>
  </div>
 </section>
 
@@ -241,7 +242,7 @@ services = phero('facility', 'Services', 'Six core service lines, all managed th
   <h2>Commercial facility services</h2>
   <p class="lede">The same model for property managers, office operators and private facility owners who want one accountable partner across their portfolio.</p>
   <div class="cols">
-   <div><h3>Office and workspace</h3><p>Janitorial, minor repairs and recurring maintenance for multi-site operators.</p></div>
+   <div><h3>Office and workspace</h3><p>Janitorial, repairs and recurring maintenance for multi-site operators.</p></div>
    <div><h3>Property portfolios</h3><p>Grounds, pressure washing and exterior care, scheduled and reported across locations.</p></div>
    <div><h3>Projects and turnovers</h3><p>Moves, cleanouts and debris removal coordinated on your timeline.</p></div>
   </div>
@@ -251,7 +252,7 @@ services = phero('facility', 'Services', 'Six core service lines, all managed th
 page('services.html', 'services.html', 'Services | Emprise Partners', 'Janitorial, grounds, building trades, life safety, waste and specialty services from Emprise Partners.', services)
 
 # ---------- PAST PERFORMANCE ----------
-pp = phero('government', 'Past performance', 'Completed work for federal and municipal clients, delivered as the accountable prime contractor.') + f'''
+pp = phero('government', 'Past performance', 'Completed work for public-sector clients, delivered as the accountable prime contractor.') + f'''
 <section class="band">
  <div class="wrap">
   <h2>Selected completed projects</h2>
@@ -331,7 +332,6 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
     <div><span>Local</span><b><a href="tel:+13214148926">321.414.8926</a></b></div>
     <div><span>Email</span><b><a href="mailto:info@emprise-partners.com">info@emprise-partners.com</a></b></div>
     <div><span>Office</span><b>555 Winderley Place, Suite 300<br>Maitland, FL 32751</b></div>
-    <div><span>Business hours</span><b>Monday to Friday, 9:00 AM to 5:00 PM ET</b></div>
     <div id="capability"><span>Capability statement</span><b><a href="Emprise_Partners_Capability_Statement.pdf" target="_blank" rel="noopener">Download PDF</a></b></div>
    </div>
   </div>
