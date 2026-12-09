@@ -190,7 +190,7 @@ about = phero('about', 'About Emprise Partners', 'A prime contractor for facilit
    <div class="story">
     <h2>One accountable prime contractor</h2>
     <p>Emprise Partners LLC is a prime contractor delivering facility support and site services to federal, state, local and commercial clients nationwide.</p>
-    <p>We hold the contract and oversee every job, supported by a vetted network of trade partners. Instead of managing multiple vendors, relationships and agreements, our clients work with one accountable prime contractor.</p>
+    <p>We hold the contract and project manage every job, supported by a vetted network of trade partners. Instead of managing multiple vendors, relationships and agreements, our clients work with one accountable prime contractor.</p>
     <p>Our mission is to deliver reliable service, create strong partnerships, and give our clients confidence that their facilities are cared for, no matter the service or location.</p>
    </div>
    <img class="aboutimg" src="photo-government.jpg" alt="Government building exterior" loading="lazy">
@@ -277,15 +277,12 @@ page('past-performance.html', 'past-performance.html', 'Past Performance | Empri
 
 # ---------- PARTNERS ----------
 trades = ''.join(f'<div><h3>{t}</h3><p>{items[0]}, {items[1][0].lower()+items[1][1:]}, {items[2][0].lower()+items[2][1:]}</p></div>' for _, t, _, _, items in SERVICES)
-partners = phero('infrastructure', 'Become a trade partner', 'Public-sector and commercial opportunities for qualified trade partners, plus the past performance and support to grow.') + f'''
+partners = phero('infrastructure', 'Become a trade partner', 'We partner with licensed, insured trade professionals who meet our quality, safety and compliance standards.') + f'''
 <section class="band">
  <div class="wrap two">
   <div>
    <h2>Why partner with Emprise Partners</h2>
    <ul class="checks">
-    <li><b>Build your track record.</b> Growing companies can earn real government past performance with us, project by project, and build the portfolio that opens bigger doors.</li>
-    <li><b>We handle the paperwork.</b> Bids, compliance, insurance tracking, documentation and reporting are on us, so your crews can focus on what they do best.</li>
-    <li><b>Public-sector work without the bid.</b> Municipal, county, state and federal projects, without writing a single proposal.</li>
     <li><b>Prompt, reliable payment</b> on every invoice.</li>
     <li><b>Clear scopes</b> and one point of contact from kickoff to closeout.</li>
    </ul>
@@ -323,7 +320,7 @@ partners = phero('infrastructure', 'Become a trade partner', 'Public-sector and 
 page('partners.html', 'partners.html', 'Become a Trade Partner | Emprise Partners', 'Join the Emprise Partners trade partner network.', partners)
 
 # ---------- CONTACT ----------
-contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, procurement teams and commercial clients: tell us what you need and we will be in touch soon.') + f'''
+contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, procurement teams and commercial clients: tell us what you need and we will respond within one business day.') + f'''
 <section class="band">
  <div class="wrap two">
   <div>
@@ -352,7 +349,7 @@ contact = phero('about', 'Contact Emprise Partners', 'Contracting officers, proc
  <div class="wrap two">
   <div><h2>Frequently asked questions</h2></div>
   <div class="faq">
-   <details><summary>What does Emprise Partners do?</summary><p>Emprise Partners is a facility support and site services company. We hold the contract and oversee every job, supported by a vetted network of trade partners.</p></details>
+   <details><summary>What does Emprise Partners do?</summary><p>Emprise Partners is a facility support and site services company. We hold the contract and project manage every job, supported by a vetted network of trade partners.</p></details>
    <details><summary>How is your model different from hiring individual vendors?</summary><p>Instead of managing multiple contracts, invoices and relationships, you work with one accountable prime contractor. Emprise Partners handles contract management, compliance, communication, quality assurance and performance management.</p></details>
    <details><summary>Who do you work with?</summary><p>Federal, state and local government agencies, along with commercial clients such as property management companies and multi-location operators.</p></details>
    <details><summary>Where are you located and what areas do you serve?</summary><p>We're headquartered in Maitland, Florida, and serve federal, state, local and commercial clients across the United States.</p></details>
